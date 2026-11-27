@@ -9,6 +9,8 @@ datasource db {
 model tbl_colectivos {
   fld_id       Int            @id
   fld_nombre   String         @db.VarChar(50)
+  created_at   DateTime?      @default(now()) @db.Timestamptz(6)
+  updated_at   DateTime?      @default(now()) @updatedAt @db.Timestamptz(6)
   tbl_personas tbl_personas[]
 }
 
@@ -24,7 +26,9 @@ model tbl_personas {
 }
 
 model tbl_programas {
-  fld_id          Int    @id @default(autoincrement())
-  fld_nombre      String @db.VarChar(50)
+  fld_id          Int       @id @default(autoincrement())
+  fld_nombre      String    @db.VarChar(50)
   fld_descripcion String
+  created_at      DateTime? @default(now()) @db.Timestamptz(6)
+  updated_at      DateTime? @default(now()) @updatedAt @db.Timestamptz(6)
 }
