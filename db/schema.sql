@@ -12,3 +12,9 @@ CREATE TABLE tbl_personas (
 	created_at TIMESTAMPTZ DEFAULT now(),
 	updated_at TIMESTAMPTZ DEFAULT now()
 );	
+
+CREATE TABLE tbl_programas (
+	fld_id SERIAL PRIMARY KEY,
+	fld_nombre VARCHAR(50) NOT NULL,
+	fld_descripcion TEXT NOT NULL
+);
